@@ -1,0 +1,713 @@
+
+/* =================================
+   MAISON ROYALE - COMPLETE CSS
+================================= */
+
+/* 1. VARIABLES */
+
+:root {
+    --black: #0b0b0b;
+    --dark: #111111;
+    --card: #181818;
+    --gold: #c6a15b;
+    --cream: #f5f0e7;
+    --gray: #aaa39a;
+    --border: #292929;
+}
+
+/* 2. RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+/* 3. HEADER */
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1500px;
+    margin: auto;
+    padding: 30px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--cream);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-btn {
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 13px 20px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    margin: 6px 0;
+    background: var(--gold);
+    transition: 0.3s;
+}
+
+/* 4. HERO */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 160px 10% 110px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.93),
+            rgba(0,0,0,0.65),
+            rgba(0,0,0,0.18)
+        ),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920')
+        center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.subtitle,
+.section-subtitle {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(65px, 8vw, 110px);
+    line-height: 0.95;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.hero-description {
+    color: #d0c8bd;
+    font-size: 14px;
+    line-height: 2;
+    max-width: 420px;
+    margin-bottom: 35px;
+}
+
+.main-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    border: 1px solid var(--gold);
+    padding: 17px 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    background: transparent;
+    color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 35px;
+    left: 10%;
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-decoration: none;
+}
+
+/* 5. GENERAL SECTIONS */
+
+.section {
+    padding: 110px 10%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-heading h2,
+.story-content h2,
+.reservation-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 58px;
+    line-height: 1.05;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.section-heading > p:last-child {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 6. OUR STORY */
+
+.story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.story-image img {
+    width: 100%;
+    height: 530px;
+    object-fit: cover;
+}
+
+.story-content {
+    max-width: 500px;
+}
+
+.story-content > p:not(.section-subtitle) {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+.text-link {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.text-link:hover {
+    letter-spacing: 3px;
+}
+
+/* 7. MENU */
+
+.menu {
+    background: var(--dark);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.menu-card {
+    background: var(--card);
+    overflow: hidden;
+    transition: transform 0.4s;
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+}
+
+.menu-image {
+    overflow: hidden;
+}
+
+.menu-image img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.menu-card:hover img {
+    transform: scale(1.06);
+}
+
+.menu-info {
+    padding: 25px;
+}
+
+.menu-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.menu-info p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.menu-info span {
+    color: var(--gold);
+    font-size: 17px;
+}
+
+/* 8. GALLERY */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.gallery-item {
+    height: 300px;
+    overflow: hidden;
+    background: var(--card);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+/* 9. RESERVATIONS */
+
+.reservations {
+    min-height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 90px 7%;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.8),
+            rgba(0,0,0,0.8)
+        ),
+        url('https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?w=1600')
+        center/cover no-repeat;
+}
+
+.reservation-content {
+    max-width: 700px;
+}
+
+.reservation-content > p:not(.section-subtitle) {
+    color: #d0c8bd;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+/* 10. BOOKING FORM */
+
+.booking {
+    background: var(--dark);
+}
+
+.reservation-form {
+    max-width: 750px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 15px;
+    background: #1b1b1b;
+    color: var(--cream);
+    border: 1px solid var(--border);
+    outline: none;
+    border-radius: 0;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--gold);
+}
+
+.form-group input::placeholder {
+    color: #777;
+}
+
+.form-group input[type="date"],
+.form-group input[type="time"] {
+    color-scheme: dark;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.reservation-form .main-btn {
+    width: 100%;
+}
+
+.form-message {
+    grid-column: 1 / -1;
+    color: var(--gold);
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* 11. CONTACT */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    gap: 35px;
+}
+
+.contact-item h3 {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.contact-item p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* 12. FOOTER */
+
+.footer {
+    background: #111;
+    padding: 55px 7%;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.footer > p {
+    color: var(--gray);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 20px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.footer-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 11px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer .copyright {
+    font-size: 10px;
+    margin-top: 35px;
+}
+
+/* 13. SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 14. RESPONSIVE TABLETS */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 25px 5%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .section {
+        padding: 90px 7%;
+    }
+
+    .story {
+        gap: 40px;
+    }
+
+    .menu-grid {
+        gap: 18px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 15. RESPONSIVE MOBILE */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        position: relative;
+        padding: 22px 6%;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 25px 6%;
+        background: #111;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 100vh;
+        padding: 170px 7% 100px;
+        background-position: 60% center;
+    }
+
+    .hero h1 {
+        font-size: 68px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .scroll-down {
+        left: 7%;
+    }
+
+    .story {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .story-image img {
+        height: 350px;
+    }
+
+    .section-heading h2,
+    .story-content h2,
+    .reservation-content h2 {
+        font-size: 45px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-image img {
+        height: 280px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .gallery-item {
+        height: 200px;
+    }
+
+    .reservation-form {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .footer-links {
+        gap: 18px;
+    }
+}
+
+/* 16. SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .logo {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .gallery-item {
+        height: 160px;
+    }
+
+    .section-heading h2 {
+        font-size: 39px;
+    }
+}
+
+/* 17. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
