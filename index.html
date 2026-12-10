@@ -5,22 +5,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Maison Royale - An exceptional luxury fine dining experience in Madrid.">
+    <title>Maison Royale | Luxury Fine Dining</title>
+
+    <meta name="description" content="Discover Maison Royale, an exceptional fine dining experience where timeless elegance meets exquisite flavours.">
     <meta name="theme-color" content="#0b0b0b">
+    <meta name="robots" content="noindex, nofollow">
 
-    <title>Maison Royale | Fine Dining</title>
+    <meta property="og:title" content="Maison Royale | Fine Dining">
+    <meta property="og:description" content="Discover the art of fine dining.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230b0b0b'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23c6a15b' font-family='Georgia'%3EM%3C/text%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
     <!-- NAVIGATION -->
+
     <header class="header">
         <nav class="navbar">
 
@@ -28,6 +38,7 @@
 
             <button class="menu-toggle" id="menu-toggle"
                     aria-label="Open navigation"
+                    aria-controls="nav-links"
                     aria-expanded="false">
                 <span></span>
                 <span></span>
@@ -40,19 +51,22 @@
                 <li><a href="#menu">Menu</a></li>
                 <li><a href="#gallery">Gallery</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li class="mobile-reserve">
+                    <a href="#booking-form">Reserve a Table</a>
+                </li>
             </ul>
 
-            <a href="#reservations" class="nav-btn">
+            <a href="#booking-form" class="nav-btn">
                 RESERVE A TABLE
             </a>
 
         </nav>
     </header>
 
-
     <main>
 
         <!-- HERO -->
+
         <section class="hero" id="home">
 
             <div class="hero-content reveal">
@@ -61,19 +75,22 @@
                     AN EXCEPTIONAL DINING EXPERIENCE
                 </p>
 
-                <h1>
-                    The Art of<br>
-                    Fine Dining
-                </h1>
+                <h1>The Art of<br>Fine Dining</h1>
 
                 <p class="hero-description">
                     Discover a world where exceptional flavours
                     meet timeless elegance.
                 </p>
 
-                <a href="#menu" class="main-btn">
-                    EXPLORE OUR MENU
-                </a>
+                <div class="hero-buttons">
+                    <a href="#menu" class="main-btn">
+                        EXPLORE OUR MENU
+                    </a>
+
+                    <a href="#booking-form" class="outline-btn">
+                        RESERVE A TABLE
+                    </a>
+                </div>
 
             </div>
 
@@ -83,16 +100,16 @@
 
         </section>
 
-
         <!-- OUR STORY -->
+
         <section class="story section" id="story">
 
             <div class="story-image reveal">
                 <img
-                    src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900"
+                    src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&auto=format&fit=crop&q=80"
                     alt="Elegant fine dining experience"
                     loading="lazy"
-                >
+                    decoding="async">
             </div>
 
             <div class="story-content reveal">
@@ -101,10 +118,7 @@
                     OUR PHILOSOPHY
                 </p>
 
-                <h2>
-                    Where Passion<br>
-                    Meets Perfection
-                </h2>
+                <h2>Where Passion<br>Meets Perfection</h2>
 
                 <p>
                     At Maison Royale, every detail tells a story.
@@ -121,8 +135,8 @@
 
         </section>
 
+        <!-- SIGNATURE MENU -->
 
-        <!-- MENU -->
         <section class="menu section" id="menu">
 
             <div class="section-heading reveal">
@@ -145,10 +159,10 @@
 
                     <div class="menu-image">
                         <img
-                            src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
-                            alt="Fresh gourmet starter"
+                            src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800&auto=format&fit=crop&q=80"
+                            alt="Fresh gourmet vegetables"
                             loading="lazy"
-                        >
+                            decoding="async">
                     </div>
 
                     <div class="menu-info">
@@ -164,22 +178,21 @@
 
                 </article>
 
-
                 <article class="menu-card reveal">
 
                     <div class="menu-image">
                         <img
-                            src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800"
-                            alt="Premium grilled steak"
+                            src="https://images.pexels.com/photos/361184/asparagus-steak-veal-steak-veal-361184.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Grilled steak with vegetables"
                             loading="lazy"
-                        >
+                            decoding="async">
                     </div>
 
                     <div class="menu-info">
                         <h3>Royal Steak</h3>
 
                         <p>
-                            Premium grilled beef with
+                            Premium grilled steak with
                             signature truffle sauce.
                         </p>
 
@@ -188,15 +201,14 @@
 
                 </article>
 
-
                 <article class="menu-card reveal">
 
                     <div class="menu-image">
                         <img
-                            src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800"
-                            alt="Luxury chocolate dessert"
+                            src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&auto=format&fit=crop&q=80"
+                            alt="Chocolate and vanilla dessert"
                             loading="lazy"
-                        >
+                            decoding="async">
                     </div>
 
                     <div class="menu-info">
@@ -216,8 +228,8 @@
 
         </section>
 
-
         <!-- GALLERY -->
+
         <section class="gallery section" id="gallery">
 
             <div class="section-heading reveal">
@@ -236,48 +248,68 @@
 
             <div class="gallery-grid">
 
-                <div class="gallery-item reveal">
+                <button class="gallery-item reveal"
+                        type="button"
+                        aria-label="View elegant dining image">
+
                     <img
-                        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800"
+                        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000"
                         data-fallback="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg"
                         alt="Elegant restaurant dining"
-                        loading="lazy"
-                    >
-                </div>
+                        loading="lazy">
 
-                <div class="gallery-item reveal">
+                    <span class="gallery-overlay">+</span>
+
+                </button>
+
+                <button class="gallery-item reveal"
+                        type="button"
+                        aria-label="View gourmet food image">
+
                     <img
-                        src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
+                        src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000"
                         data-fallback="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
                         alt="Gourmet food"
-                        loading="lazy"
-                    >
-                </div>
+                        loading="lazy">
 
-                <div class="gallery-item reveal">
+                    <span class="gallery-overlay">+</span>
+
+                </button>
+
+                <button class="gallery-item reveal"
+                        type="button"
+                        aria-label="View restaurant interior">
+
                     <img
-                        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800"
+                        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000"
                         data-fallback="https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg"
                         alt="Luxury restaurant interior"
-                        loading="lazy"
-                    >
-                </div>
+                        loading="lazy">
 
-                <div class="gallery-item reveal">
+                    <span class="gallery-overlay">+</span>
+
+                </button>
+
+                <button class="gallery-item reveal"
+                        type="button"
+                        aria-label="View beautifully presented food">
+
                     <img
-                        src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=800"
+                        src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1000"
                         data-fallback="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg"
                         alt="Beautifully presented food"
-                        loading="lazy"
-                    >
-                </div>
+                        loading="lazy">
+
+                    <span class="gallery-overlay">+</span>
+
+                </button>
 
             </div>
 
         </section>
 
+        <!-- RESERVATION BANNER -->
 
-        <!-- RESERVATIONS -->
         <section class="reservations" id="reservations">
 
             <div class="reservation-content reveal">
@@ -286,10 +318,7 @@
                     YOUR TABLE AWAITS
                 </p>
 
-                <h2>
-                    Make Your Evening<br>
-                    Unforgettable
-                </h2>
+                <h2>Make Your Evening<br>Unforgettable</h2>
 
                 <p>
                     Join us for an exceptional dining experience.
@@ -304,15 +333,13 @@
 
         </section>
 
-
         <!-- BOOKING FORM -->
+
         <section class="booking section" id="booking-form">
 
             <div class="section-heading reveal">
 
-                <p class="section-subtitle">
-                    RESERVATION
-                </p>
+                <p class="section-subtitle">RESERVATION</p>
 
                 <h2>Book Your Experience</h2>
 
@@ -326,29 +353,48 @@
 
                 <div class="form-group">
                     <label for="customer-name">Full Name</label>
-                    <input type="text" id="customer-name"
-                           placeholder="Your name" required>
+
+                    <input type="text"
+                           id="customer-name"
+                           name="name"
+                           autocomplete="name"
+                           placeholder="Your name"
+                           required>
                 </div>
 
                 <div class="form-group">
                     <label for="customer-email">Email Address</label>
-                    <input type="email" id="customer-email"
-                           placeholder="Your email" required>
+
+                    <input type="email"
+                           id="customer-email"
+                           name="email"
+                           autocomplete="email"
+                           placeholder="Your email"
+                           required>
                 </div>
 
                 <div class="form-group">
                     <label for="booking-date">Date</label>
-                    <input type="date" id="booking-date" required>
+
+                    <input type="date"
+                           id="booking-date"
+                           name="date"
+                           required>
                 </div>
 
                 <div class="form-group">
                     <label for="booking-time">Time</label>
-                    <input type="time" id="booking-time" required>
+
+                    <select id="booking-time" name="time" required>
+                        <option value="">Select a time</option>
+                    </select>
                 </div>
 
                 <div class="form-group full-width">
+
                     <label for="guests">Number of Guests</label>
-                    <select id="guests" required>
+
+                    <select id="guests" name="guests" required>
                         <option value="">Select guests</option>
                         <option value="1">1 Guest</option>
                         <option value="2">2 Guests</option>
@@ -359,27 +405,46 @@
                         <option value="7">7 Guests</option>
                         <option value="8">8 Guests</option>
                     </select>
+
+                </div>
+
+                <div class="form-group full-width">
+
+                    <label for="special-request">
+                        Special Requests (Optional)
+                    </label>
+
+                    <textarea id="special-request"
+                              name="request"
+                              rows="4"
+                              placeholder="Any special requests?"></textarea>
+
                 </div>
 
                 <button type="submit" class="main-btn full-width">
                     SEND RESERVATION REQUEST
                 </button>
 
-                <p class="form-message" id="form-message"></p>
+                <p class="booking-note full-width">
+                    Demo website. No real reservations are accepted.
+                </p>
+
+                <p class="form-message"
+                   id="form-message"
+                   role="status"
+                   aria-live="polite"></p>
 
             </form>
 
         </section>
 
-
         <!-- CONTACT -->
+
         <section class="contact section" id="contact">
 
             <div class="section-heading reveal">
 
-                <p class="section-subtitle">
-                    GET IN TOUCH
-                </p>
+                <p class="section-subtitle">GET IN TOUCH</p>
 
                 <h2>Visit Maison Royale</h2>
 
@@ -387,18 +452,19 @@
 
             <div class="contact-grid">
 
-                <div class="contact-item">
+                <div class="contact-item reveal">
                     <h3>Location</h3>
                     <p>Madrid, Spain</p>
                 </div>
 
-                <div class="contact-item">
+                <div class="contact-item reveal">
                     <h3>Opening Hours</h3>
                     <p>Tuesday - Sunday</p>
                     <p>13:00 - 23:00</p>
+                    <p>Monday: Closed</p>
                 </div>
 
-                <div class="contact-item">
+                <div class="contact-item reveal">
                     <h3>Contact</h3>
                     <p>+34 600 000 000</p>
                     <p>hello@maisonroyale.com</p>
@@ -410,8 +476,8 @@
 
     </main>
 
-
     <!-- FOOTER -->
+
     <footer class="footer">
 
         <a href="#home" class="logo">MAISON ROYALE</a>
@@ -421,6 +487,7 @@
         <div class="footer-links">
             <a href="#home">Home</a>
             <a href="#menu">Menu</a>
+            <a href="#gallery">Gallery</a>
             <a href="#reservations">Reservations</a>
             <a href="#contact">Contact</a>
         </div>
@@ -429,10 +496,47 @@
             © 2026 Maison Royale. All Rights Reserved.
         </p>
 
+        <p class="developer-credit">
+            Website concept & development by Adam.dev
+        </p>
+
+        <p class="demo-label">
+            Fictional restaurant — Portfolio demonstration.
+        </p>
+
     </footer>
 
+    <!-- GALLERY LIGHTBOX -->
 
-    <script src="script.js"></script>
+    <dialog class="lightbox"
+            id="lightbox"
+            aria-label="Gallery preview">
+
+        <button class="lightbox-close"
+                id="lightbox-close"
+                aria-label="Close gallery">×</button>
+
+        <button class="lightbox-prev"
+                id="lightbox-prev"
+                aria-label="Previous image">❮</button>
+
+        <img id="lightbox-image" alt="Gallery preview">
+
+        <button class="lightbox-next"
+                id="lightbox-next"
+                aria-label="Next image">❯</button>
+
+        <p class="lightbox-counter" id="lightbox-counter"></p>
+
+    </dialog>
+
+    <!-- BACK TO TOP -->
+
+    <button id="back-to-top"
+            class="back-to-top"
+            aria-label="Back to top">
+        ↑
+    </button>
 
 </body>
 </html>

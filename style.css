@@ -1,9 +1,9 @@
 
 /* =================================
-   MAISON ROYALE - COMPLETE CSS
+   MAISON ROYALE - VERSION 2.0
 ================================= */
 
-/* 1. VARIABLES */
+/* VARIABLES */
 
 :root {
     --black: #0b0b0b;
@@ -15,13 +15,17 @@
     --border: #292929;
 }
 
-/* 2. RESET */
+/* RESET */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -36,33 +40,70 @@ img {
     max-width: 100%;
 }
 
-a {
+a, button {
     -webkit-tap-highlight-color: transparent;
 }
 
-button,
-input,
-select {
+button, input, select, textarea {
     font: inherit;
 }
 
-/* 3. HEADER */
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--black);
+}
+
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #665334;
+    border-radius: 10px;
+}
+
+/* HEADER */
 
 .header {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 100;
+    z-index: 1000;
+    background: rgba(11, 11, 11, 0.88);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(198, 161, 91, 0.15);
+    transition: background 0.3s;
+}
+
+.header.scrolled {
+    background: rgba(11, 11, 11, 0.98);
 }
 
 .navbar {
-    max-width: 1500px;
+    max-width: 1600px;
     margin: auto;
-    padding: 30px 7%;
+    padding: 26px 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
 }
 
 .logo {
@@ -83,6 +124,7 @@ select {
 }
 
 .nav-links a {
+    position: relative;
     text-decoration: none;
     color: var(--cream);
     font-size: 11px;
@@ -90,8 +132,25 @@ select {
     transition: color 0.3s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.current {
     color: var(--gold);
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.current::after {
+    width: 100%;
 }
 
 .nav-btn {
@@ -101,6 +160,7 @@ select {
     font-size: 10px;
     letter-spacing: 1.5px;
     text-decoration: none;
+    white-space: nowrap;
     transition: 0.3s;
 }
 
@@ -109,13 +169,17 @@ select {
     color: var(--black);
 }
 
-/* MOBILE MENU BUTTON */
+.mobile-reserve {
+    display: none;
+}
+
+/* MOBILE MENU */
 
 .menu-toggle {
     display: none;
     background: transparent;
     border: none;
-    cursor: pointer;
+    padding: 8px;
 }
 
 .menu-toggle span {
@@ -124,14 +188,39 @@ select {
     height: 2px;
     margin: 6px 0;
     background: var(--gold);
-    transition: 0.3s;
+    transition: transform 0.3s, opacity 0.3s;
 }
 
-/* 4. HERO */
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+@keyframes menuFade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HERO */
 
 .hero {
     position: relative;
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     padding: 160px 10% 110px;
@@ -143,12 +232,12 @@ select {
             rgba(0,0,0,0.65),
             rgba(0,0,0,0.18)
         ),
-        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920')
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&auto=format&fit=crop&q=85')
         center/cover no-repeat;
 }
 
 .hero-content {
-    max-width: 650px;
+    max-width: 700px;
 }
 
 .subtitle,
@@ -175,10 +264,15 @@ select {
     margin-bottom: 35px;
 }
 
-.main-btn {
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.main-btn,
+.outline-btn {
     display: inline-block;
-    background: var(--gold);
-    color: var(--black);
     border: 1px solid var(--gold);
     padding: 17px 30px;
     font-size: 10px;
@@ -186,13 +280,28 @@ select {
     font-weight: 600;
     text-decoration: none;
     text-align: center;
-    cursor: pointer;
     transition: 0.3s;
+}
+
+.main-btn {
+    background: var(--gold);
+    color: var(--black);
 }
 
 .main-btn:hover {
     background: transparent;
     color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.outline-btn {
+    color: var(--gold);
+    background: transparent;
+}
+
+.outline-btn:hover {
+    background: var(--gold);
+    color: var(--black);
     transform: translateY(-3px);
 }
 
@@ -206,7 +315,7 @@ select {
     text-decoration: none;
 }
 
-/* 5. GENERAL SECTIONS */
+/* GENERAL SECTIONS */
 
 .section {
     padding: 110px 10%;
@@ -233,7 +342,7 @@ select {
     line-height: 1.8;
 }
 
-/* 6. OUR STORY */
+/* OUR STORY */
 
 .story {
     display: grid;
@@ -242,10 +351,19 @@ select {
     gap: 80px;
 }
 
+.story-image {
+    overflow: hidden;
+}
+
 .story-image img {
     width: 100%;
     height: 530px;
     object-fit: cover;
+    transition: transform 0.6s;
+}
+
+.story-image:hover img {
+    transform: scale(1.04);
 }
 
 .story-content {
@@ -271,7 +389,7 @@ select {
     letter-spacing: 3px;
 }
 
-/* 7. MENU */
+/* SIGNATURE MENU */
 
 .menu {
     background: var(--dark);
@@ -279,18 +397,20 @@ select {
 
 .menu-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 30px;
 }
 
 .menu-card {
     background: var(--card);
     overflow: hidden;
-    transition: transform 0.4s;
+    border: 1px solid transparent;
+    transition: transform 0.4s, border-color 0.4s;
 }
 
-.menu-card:hover {
+.menu-card.visible:hover {
     transform: translateY(-8px);
+    border-color: var(--gold);
 }
 
 .menu-image {
@@ -323,6 +443,7 @@ select {
     font-size: 12px;
     line-height: 1.8;
     margin-bottom: 20px;
+    min-height: 44px;
 }
 
 .menu-info span {
@@ -330,18 +451,21 @@ select {
     font-size: 17px;
 }
 
-/* 8. GALLERY */
+/* GALLERY */
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 15px;
 }
 
 .gallery-item {
+    position: relative;
     height: 300px;
     overflow: hidden;
     background: var(--card);
+    border: none;
+    cursor: zoom-in;
 }
 
 .gallery-item img {
@@ -355,7 +479,24 @@ select {
     transform: scale(1.08);
 }
 
-/* 9. RESERVATIONS */
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(0,0,0,0.45);
+    color: var(--gold);
+    font-size: 45px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.gallery-item:hover .gallery-overlay,
+.gallery-item:focus-visible .gallery-overlay {
+    opacity: 1;
+}
+
+/* RESERVATIONS */
 
 .reservations {
     min-height: 500px;
@@ -385,7 +526,7 @@ select {
     margin-bottom: 35px;
 }
 
-/* 10. BOOKING FORM */
+/* BOOKING FORM */
 
 .booking {
     background: var(--dark);
@@ -403,6 +544,7 @@ select {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    min-width: 0;
 }
 
 .form-group label {
@@ -412,28 +554,38 @@ select {
 }
 
 .form-group input,
-.form-group select {
+.form-group select,
+.form-group textarea {
     width: 100%;
+    min-width: 0;
     padding: 15px;
     background: #1b1b1b;
     color: var(--cream);
     border: 1px solid var(--border);
     outline: none;
     border-radius: 0;
+    font-size: 16px;
+    transition: border-color 0.3s;
 }
 
 .form-group input:focus,
-.form-group select:focus {
+.form-group select:focus,
+.form-group textarea:focus {
     border-color: var(--gold);
 }
 
-.form-group input::placeholder {
-    color: #777;
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #999;
 }
 
 .form-group input[type="date"],
-.form-group input[type="time"] {
+.form-group select {
     color-scheme: dark;
+}
+
+.form-group textarea {
+    resize: vertical;
 }
 
 .full-width {
@@ -444,6 +596,13 @@ select {
     width: 100%;
 }
 
+.booking-note {
+    text-align: center;
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
 .form-message {
     grid-column: 1 / -1;
     color: var(--gold);
@@ -452,13 +611,31 @@ select {
     text-align: center;
 }
 
-/* 11. CONTACT */
+.form-message.error {
+    color: #ff9090;
+}
+
+.form-message.success {
+    color: #91d6a5;
+}
+
+/* CONTACT */
 
 .contact-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     text-align: center;
     gap: 35px;
+}
+
+.contact-item {
+    padding: 30px 15px;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s;
+}
+
+.contact-item:hover {
+    border-color: var(--gold);
 }
 
 .contact-item h3 {
@@ -472,12 +649,13 @@ select {
     color: var(--gray);
     font-size: 12px;
     line-height: 2;
+    overflow-wrap: anywhere;
 }
 
-/* 12. FOOTER */
+/* FOOTER */
 
 .footer {
-    background: #111;
+    background: var(--dark);
     padding: 55px 7%;
     text-align: center;
     border-top: 1px solid var(--border);
@@ -510,26 +688,137 @@ select {
 }
 
 .footer .copyright {
-    font-size: 10px;
     margin-top: 35px;
 }
 
-/* 13. SCROLL ANIMATION */
+.footer .developer-credit {
+    color: var(--gold);
+    letter-spacing: 1px;
+}
+
+.footer .demo-label {
+    font-size: 10px;
+    letter-spacing: 0;
+}
+
+/* SCROLL ANIMATIONS */
 
 .reveal {
+    opacity: 1;
+    transform: none;
+}
+
+.animations-enabled .reveal {
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.reveal.visible {
+.animations-enabled .reveal.visible {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* 14. RESPONSIVE TABLETS */
+/* LIGHTBOX */
 
-@media (max-width: 1000px) {
+.lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 60px;
+    border: none;
+    background: rgba(0,0,0,0.96);
+    color: var(--gold);
+}
+
+.lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox::backdrop {
+    background: rgba(0,0,0,0.95);
+}
+
+.lightbox img {
+    max-width: 85vw;
+    max-height: 80vh;
+    object-fit: contain;
+    border: 1px solid var(--gold);
+}
+
+.lightbox button {
+    position: absolute;
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    font-size: 35px;
+    padding: 15px;
+    transition: color 0.3s;
+}
+
+.lightbox button:hover {
+    color: white;
+}
+
+.lightbox-close {
+    top: 15px;
+    right: 25px;
+}
+
+.lightbox-prev {
+    left: 15px;
+}
+
+.lightbox-next {
+    right: 15px;
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 20px;
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+/* BACK TO TOP */
+
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 45px;
+    height: 45px;
+    z-index: 900;
+    border: 1px solid var(--gold);
+    background: var(--black);
+    color: var(--gold);
+    font-size: 23px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: 0.3s;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+/* TABLETS */
+
+@media (max-width: 1100px) {
 
     .navbar {
         padding: 25px 5%;
@@ -539,12 +828,12 @@ select {
         gap: 15px;
     }
 
-    .nav-links a {
-        font-size: 10px;
-    }
-
     .nav-btn {
         display: none;
+    }
+
+    .mobile-reserve {
+        display: block;
     }
 
     .section {
@@ -564,14 +853,17 @@ select {
     }
 }
 
-/* 15. RESPONSIVE MOBILE */
+/* MOBILE */
 
-@media (max-width: 700px) {
+@media (max-width: 800px) {
+
+    html {
+        scroll-padding-top: 80px;
+    }
 
     .navbar {
         position: relative;
-        padding: 22px 6%;
-        flex-wrap: wrap;
+        padding: 18px 6%;
     }
 
     .logo {
@@ -588,30 +880,35 @@ select {
         top: 100%;
         left: 0;
         width: 100%;
-        padding: 25px 6%;
-        background: #111;
+        padding: 30px 6%;
+        background: var(--dark);
         flex-direction: column;
         align-items: flex-start;
         gap: 25px;
         border-top: 1px solid var(--border);
+        box-shadow: 0 20px 30px rgba(0,0,0,0.3);
     }
 
     .nav-links.active {
         display: flex;
+        animation: menuFade 0.3s ease forwards;
     }
 
     .nav-links a {
-        font-size: 12px;
+        font-size: 13px;
+    }
+
+    .mobile-reserve a {
+        color: var(--gold);
     }
 
     .hero {
-        min-height: 100vh;
-        padding: 170px 7% 100px;
+        padding: 140px 7% 100px;
         background-position: 60% center;
     }
 
     .hero h1 {
-        font-size: 68px;
+        font-size: clamp(52px, 12vw, 75px);
     }
 
     .hero-description {
@@ -620,6 +917,10 @@ select {
 
     .scroll-down {
         left: 7%;
+    }
+
+    .section {
+        padding: 75px 7%;
     }
 
     .story {
@@ -645,6 +946,10 @@ select {
         height: 280px;
     }
 
+    .menu-info p {
+        min-height: auto;
+    }
+
     .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
@@ -658,21 +963,43 @@ select {
         grid-template-columns: 1fr;
     }
 
-    .full-width {
-        grid-column: auto;
-    }
-
     .contact-grid {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 20px;
     }
 
     .footer-links {
         gap: 18px;
     }
+
+    .lightbox {
+        padding: 20px;
+    }
+
+    .lightbox img {
+        max-width: 80vw;
+    }
+
+    .lightbox button {
+        font-size: 25px;
+        padding: 8px;
+    }
+
+    .lightbox-prev {
+        left: 0;
+    }
+
+    .lightbox-next {
+        right: 0;
+    }
+
+    .back-to-top {
+        right: 15px;
+        bottom: 15px;
+    }
 }
 
-/* 16. SMALL MOBILE */
+/* SMALL MOBILE */
 
 @media (max-width: 380px) {
 
@@ -682,7 +1009,12 @@ select {
     }
 
     .hero h1 {
-        font-size: 55px;
+        font-size: 52px;
+    }
+
+    .subtitle,
+    .section-subtitle {
+        letter-spacing: 2px;
     }
 
     .gallery-item {
@@ -692,9 +1024,13 @@ select {
     .section-heading h2 {
         font-size: 39px;
     }
+
+    .hero-buttons a {
+        width: 100%;
+    }
 }
 
-/* 17. ACCESSIBILITY */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -706,7 +1042,7 @@ select {
         animation-duration: 0.01ms !important;
     }
 
-    .reveal {
+    .animations-enabled .reveal {
         opacity: 1;
         transform: none;
     }
